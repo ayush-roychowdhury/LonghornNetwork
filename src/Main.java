@@ -1,6 +1,20 @@
 import java.util.*;
 import java.util.concurrent.*;
 
+
+/**
+ * Entry point for the Longhorn Network system. This class contains built-in
+ * test cases used for grading and validating the student's implementation.
+ * 
+ * Responsibilities:
+ *  - Generate predefined sets of UniversityStudent objects ("test cases")
+ *  - Execute grading logic for StudentGraph, GaleShapley, ReferralPathFinder,
+ *    FriendRequestThread, and ChatThread
+ *  - Print intermediate results, scores, and debug information
+ *
+ * The main() method loops through three test cases, prints their initial data,
+ * and passes them to the automated grading method.
+ */
 // Main.java - Self-contained testing & grading with multiple built‑in test cases.
 public class Main {
     public static void main(String[] args) {
@@ -31,6 +45,16 @@ public class Main {
         System.out.println("\n========================================");
         System.out.println("Average Score across all test cases: " + (overallScore / count));
     }
+
+    /**
+     * Generates test case 1 for the Longhorn Network. This case contains:
+     *  - A group of 4 students with mutual roommate preferences
+     *  - A separate pair of students
+     * 
+     * Used to test graph formation, Gale-Shapley matching, and concurrency.
+     *
+     * @return list of UniversityStudent objects for test case 1
+     */
 
     // Test Case 1: Two groups (Group 1 with four students having mutual preferences, Group 2 with a pair)
     public static List<UniversityStudent> generateTestCase1() {
@@ -67,8 +91,15 @@ public class Main {
         return students;
     }
 
-    // Test Case 2: Three students in which one has "DummyCompany" as a previous internship.
-    // This test case should yield a referral path when searching for "DummyCompany".
+    /**
+     * Test Case 2: Three students in which one has "DummyCompany" as a previous internship.
+     * This test case should yield a referral path when searching for "DummyCompany".
+     * 
+     * Used to test graph formation, Gale-Shapley matching, and concurrency.
+     *
+     * @return list of UniversityStudent objects for test case 1
+     */
+
     public static List<UniversityStudent> generateTestCase2() {
         List<UniversityStudent> students = new ArrayList<>();
 
@@ -88,8 +119,15 @@ public class Main {
         return students;
     }
 
-    // Test Case 3: Three students where one has no roommate preferences.
-    // Two of them can be paired and one remains unpaired.
+    /**
+     * Test Case 3: Three students where one has no roommate preferences.
+     * Two of them can be paired and one remains unpaired.
+     * 
+     * Used to test graph formation, Gale-Shapley matching, and concurrency.
+     *
+     * @return list of UniversityStudent objects for test case 1
+     */
+
     public static List<UniversityStudent> generateTestCase3() {
         List<UniversityStudent> students = new ArrayList<>();
 
@@ -109,11 +147,20 @@ public class Main {
         return students;
     }
 
-    /**
-     * Automated test suite for grading a given test case.
-     * Accepts a list of UniversityStudent objects and a testCaseNumber (for output clarity).
-     * Returns an integer score.
+        /**
+     * Automated grading procedure for a single test case. This method evaluates:
+     *  - StudentGraph edge correctness and reciprocity
+     *  - Gale-Shapley roommate matching correctness
+     *  - Thread safety via FriendRequestThread and ChatThread
+     *  - Referral path finding using Dijkstra’s algorithm
+     *
+     * Each test contributes to the final score, which is printed for the user.
+     *
+     * @param students list of students in the test case
+     * @param testCaseNumber used only for labeling console output
+     * @return total integer score awarded for this test case
      */
+
     public static int gradeLab(List<UniversityStudent> students, int testCaseNumber) {
         int score = 0;
         System.out.println("\n--- Automated Tests for Test Case " + testCaseNumber + " ---");
